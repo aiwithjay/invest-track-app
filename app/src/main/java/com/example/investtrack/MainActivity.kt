@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,6 +79,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun InvestTrackScreen(onEnableAlerts: () -> Unit) {
     var selectedTab by remember { mutableIntStateOf(0) }
+    var showNotificationDisclosure by remember { mutableStateOf(false) }
     val tabs = listOf("Investments", "Credits Log")
 
     Scaffold(
@@ -85,7 +87,9 @@ fun InvestTrackScreen(onEnableAlerts: () -> Unit) {
             TopAppBar(
                 title = { Text("InvestTrack") },
                 actions = {
-                    TextButton(onClick = onEnableAlerts) { Text("Enable Alerts") }
+                    TextButton(onClick = { showNotificationDisclosure = true }) {
+                        Text("Enable Alerts")
+                    }
                 }
             )
         }
@@ -106,6 +110,36 @@ fun InvestTrackScreen(onEnableAlerts: () -> Unit) {
             }
             if (selectedTab == 0) InvestmentsTab() else CreditsTab()
         }
+    }
+
+    if (showNotificationDisclosure) {
+        AlertDialog(
+            onDismissRequest = { showNotificationDisclosure = false },
+            title = { Text("Notification access") },
+            text = {
+                Text(
+                    "InvestTrack reads notification text on this device to detect possible " +
+                        "investment credits. A detected message, amount, reference ID, and " +
+                        "source app may be saved locally in the Credits Log. InvestTrack does " +
+                        "not send this data off your device. Android may provide other " +
+                        "notification text to the listener as well. You can revoke access " +
+                        "anytime in Android Settings."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showNotificationDisclosure = false
+                    onEnableAlerts()
+                }) {
+                    Text("Continue to settings")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNotificationDisclosure = false }) {
+                    Text("Not now")
+                }
+            }
+        )
     }
 }
 
