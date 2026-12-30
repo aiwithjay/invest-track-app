@@ -35,7 +35,8 @@ Then run **Actions → Build signed Play Store bundle → Run workflow**. Downlo
 
 - The app targets Android API 36 to meet current target-API expectations for Play
   submissions. Recheck Play Console's current target API requirement before upload.
-- Enable GitHub Pages from the `main` branch and `/docs` folder. Use
+- In the repository, open **Settings → Pages**. Under **Build and deployment**, choose
+  **Deploy from a branch**, select `main` and `/docs`, then save. Use
   `https://aiwithjay.github.io/invest-track-app/privacy-policy.html` as the privacy
   policy URL after confirming it loads publicly.
 - Complete the Play Console Data safety and app-access disclosures accurately.
